@@ -1,8 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { matrixToRows, rowsToMatrix, validateSprite } from './pixel';
+import { matrixToRows, parseMatrixText, rowsToMatrix, validateSprite } from './pixel';
 import { starterSprite } from './sample';
 
 describe('pixel matrix helpers', () => {
+  it('parses compact digit rows and separated numeric codes', () => {
+    expect(parseMatrixText('012\n210')).toEqual([[0, 1, 2], [2, 1, 0]]);
+    expect(parseMatrixText('0, 12, 3\n4 5 6')).toEqual([[0, 12, 3], [4, 5, 6]]);
+  });
+
+  it('rejects invalid matrix codes', () => {
+    expect(() => parseMatrixText('01x')).toThrow(/invalid pixel code/i);
+  });
+
   it('converts rows into a numeric matrix and back', () => {
     const matrix = rowsToMatrix(['012', '210']);
     expect(matrix).toEqual([[0, 1, 2], [2, 1, 0]]);
