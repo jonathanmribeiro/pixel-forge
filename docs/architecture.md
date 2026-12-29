@@ -19,24 +19,35 @@ The structured sprite document is the source of truth. Canvas is a renderer, not
     "2": "#e99442"
   },
   "frames": [
-    [[0, 1, 2]]
+    [[0, 1, 2]],
+    [[0, 2, 1]]
   ]
 }
 ```
 
-Frames can be represented as arrays of numeric pixel codes in memory. JSON export serializes each row as a string for compact, human-readable editing. A transparent palette entry is represented by `null`.
+Frames are ordered matrices that share the same dimensions and palette. JSON export serializes each row as a string for compact, human-readable editing. A transparent palette entry is represented by `null`.
+
+## Rendering and animation
+
+- The timeline selects the matrix currently displayed on the canvas.
+- Editing applies only to the selected frame.
+- Playback cycles through frames in order at a fixed preview interval.
+- PNG export renders the currently selected frame.
+- JSON export preserves the complete frame sequence.
 
 ## Layers
 
-- **Document model:** dimensions, palette and frames.
+- **Document model:** dimensions, shared palette and ordered frames.
 - **Validation:** checks dimensions, row lengths and palette references when importing.
 - **Renderer:** draws a document frame to Canvas using nearest-neighbor pixel rendering.
-- **Editor:** applies deterministic edits to the underlying matrix.
+- **Editor:** applies deterministic edits to the selected matrix.
+- **Timeline:** selects frames and previews them sequentially.
 - **Export:** writes native-resolution PNG and portable JSON.
 
 ## Planned milestones
 
 1. Matrix editor, Canvas renderer, JSON import/export and PNG export.
-2. Undo/redo, resize tools, palette editing and keyboard shortcuts.
-3. Multi-frame timeline and spritesheet export.
-4. Procedural and AI-assisted matrix generation with validation.
+2. Multi-frame timeline and playback preview.
+3. Undo/redo, resize tools, palette editing and keyboard shortcuts.
+4. Spritesheet export.
+5. Procedural and AI-assisted matrix generation with validation.
