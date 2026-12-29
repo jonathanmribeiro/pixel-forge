@@ -11,8 +11,10 @@ PixelForge treats the pixel matrix as the source of truth. The image is a determ
 - Canvas renderer with transparency checkerboard and optional pixel grid
 - Click-to-paint editing on the selected frame
 - JSON import and export, preserving all frames
+- Plain-text matrix paste (compact digit rows or comma/space-separated codes) into the active frame
+- Copy the active frame matrix directly to the clipboard
 - Native-resolution transparent PNG export of the selected frame
-- Matrix data inspector
+- Matrix data inspector with copy-to-clipboard and paste/apply workflow for plain-text pixel rows
 - Responsive dark editor interface
 
 ## Tech stack
