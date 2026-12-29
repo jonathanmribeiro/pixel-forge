@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matrixToRows, parseMatrixText, rowsToMatrix, validateSprite } from './pixel';
+import { matrixToRows, parseMatrixText, parseSpriteJson, rowsToMatrix, validateSprite } from './pixel';
 import { starterSprite } from './sample';
 
 describe('pixel matrix helpers', () => {
@@ -16,6 +16,35 @@ describe('pixel matrix helpers', () => {
     const matrix = rowsToMatrix(['012', '210']);
     expect(matrix).toEqual([[0, 1, 2], [2, 1, 0]]);
     expect(matrixToRows(matrix)).toEqual(['012', '210']);
+  });
+});
+
+describe('PixelForge JSON protocol', () => {
+  it('imports a self-contained sprite with a custom palette and multiple frames', () => {
+    const json = JSON.stringify({
+      format: 'pixelforge-sprite',
+      formatVersion: 1,
+      name: 'Robot',
+      width: 2,
+      height: 2,
+      palette: { 0: null, 1: '#112233', 8: '#abcdef' },
+      frames: [[[0, 1], [8, 0]], [[1, 0], [0, 8]]],
+    });
+    const sprite = parseSpriteJson(json);
+    expect(sprite.palette[8]).toBe('#abcdef');
+    expect(sprite.frames).toHaveLength(2);
+    expect(sprite.frames[0]).toEqual([[0, 1], [8, 0]]);
+  });
+
+  it('imports legacy JSON with compact string rows', () => {
+    const json = JSON.stringify({ name: 'Legacy', width: 2, height: 2, palette: { 0: null, 1: '#ffffff' }, frames: [['01', '10']] });
+    expect(parseSpriteJson(json).frames[0]).toEqual([[0, 1], [1, 0]]);
+  });
+
+  it('rejects invalid JSON and invalid palette colors', () => {
+    expect(() => parseSpriteJson('{broken')).toThrow(/invalid json/i);
+    const invalid = JSON.stringify({ width: 1, height: 1, palette: { 0: null, 1: 'red' }, frames: [[[1]]] });
+    expect(() => parseSpriteJson(invalid)).toThrow(/hex colors/i);
   });
 });
 
