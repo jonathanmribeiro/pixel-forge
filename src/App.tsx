@@ -5,7 +5,7 @@ import {
   Image as ImageIcon, Layers, Maximize2, MousePointer2, Palette,
   Pencil, Play, Plus, Pause, RotateCcw, Upload, ZoomIn, ZoomOut,
 } from 'lucide-react';
-import { drawSprite, matrixToRows, validateSprite, type PixelSprite } from './lib/pixel';
+import { drawSprite, matrixToRows, parseMatrixText, validateSprite, type PixelSprite } from './lib/pixel';
 import { starterSprite } from './lib/sample';
 
 const CELL_SIZE = 16;
@@ -20,6 +20,7 @@ function App() {
   const [activeFrame, setActiveFrame] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [notice, setNotice] = useState('Two frames ready. Select a frame or play the animation.');
+  const [matrixText, setMatrixText] = useState('');
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const activeMatrix = sprite.frames[activeFrame] ?? sprite.frames[0];
@@ -70,6 +71,35 @@ function App() {
     anchor.download = filename;
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function copyMatrix() {
+    const text = matrixToRows(activeMatrix).join('\n');
+    setMatrixText(text);
+    try {
+      await navigator.clipboard.writeText(text);
+      setNotice('Frame ' + (activeFrame + 1) + ' matrix copied to clipboard.');
+    } catch {
+      setNotice('Matrix loaded into the text field. Clipboard access was blocked by the browser.');
+    }
+  }
+
+  function applyMatrix() {
+    try {
+      const matrix = parseMatrixText(matrixText);
+      if (matrix.length !== sprite.height || matrix.some((row) => row.length !== sprite.width)) {
+        throw new Error('Matrix must be ' + sprite.height + ' rows × ' + sprite.width + ' columns.');
+      }
+      const invalidCode = matrix.flat().find((code) => !(String(code) in sprite.palette));
+      if (invalidCode !== undefined) throw new Error('Pixel code ' + invalidCode + ' is missing from this sprite palette.');
+      setSprite((current) => ({
+        ...current,
+        frames: current.frames.map((frame, index) => index === activeFrame ? matrix : frame),
+      }));
+      setNotice('Matrix applied to frame ' + (activeFrame + 1) + '.');
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Could not apply this matrix.');
+    }
   }
 
   function exportJson() {
@@ -282,6 +312,15 @@ function App() {
             <div className="setting-row"><span>Scale</span><span className="setting-value">1× native</span></div>
             <div className="setting-row"><span>Exporting</span><span className="setting-value">Frame {activeFrame + 1}</span></div>
             <button className="button button-outline full-button" onClick={exportPng}><Download size={15} /> Download frame PNG</button>
+          </section>
+          <section className="inspector-section matrix-transfer">
+            <div className="inspector-title"><Braces size={15} /><span>Matrix clipboard</span></div>
+            <p className="helper-text matrix-transfer-help">Paste rows copied from chat. Use one row per line, with compact digits or comma-separated codes.</p>
+            <textarea className="matrix-input" aria-label="Pixel matrix text" placeholder={'00001100\n00112200\n...'} value={matrixText} onChange={(event) => setMatrixText(event.target.value)} spellCheck={false} />
+            <div className="matrix-transfer-actions">
+              <button className="button button-outline" onClick={copyMatrix}>Copy frame</button>
+              <button className="button button-primary" onClick={applyMatrix}>Apply to frame</button>
+            </div>
           </section>
           <div className="inspector-note"><span className="note-mark">i</span><span>Each frame is its own pixel matrix. Play previews the frames in sequence; the JSON export keeps the complete animation.</span></div>
         </aside>
