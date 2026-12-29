@@ -16,6 +16,21 @@ export function matrixToRows(matrix: number[][]): string[] {
   return matrix.map((row) => row.join(''));
 }
 
+export function parseMatrixText(text: string): number[][] {
+  const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  if (lines.length === 0) throw new Error('Paste a pixel matrix first.');
+
+  return lines.map((line, index) => {
+    const values = /[,\s]/.test(line)
+      ? line.split(/[,\s]+/).filter(Boolean).map(Number)
+      : [...line].map(Number);
+    if (values.length === 0 || values.some((value) => !Number.isInteger(value) || value < 0)) {
+      throw new Error('Row ' + (index + 1) + ' contains an invalid pixel code.');
+    }
+    return values;
+  });
+}
+
 export function validateSprite(value: unknown): PixelSprite {
   if (!value || typeof value !== 'object') {
     throw new Error('The file must contain a JSON object.');
