@@ -1,7 +1,50 @@
 # PixelForge
 
-A data-driven pixel art studio for creating, editing, rendering, and animating sprites from structured pixel matrices.
+**A data-driven pixel art studio.** Create, edit, render and animate sprites from structured pixel matrices.
 
-## Status
+PixelForge treats the pixel matrix as the source of truth. The image is a deterministic rendering of that data, which makes sprites predictable, editable, testable and suitable for frame-by-frame animation.
 
-Project foundation is being established. The first milestone is a browser-based matrix editor and deterministic Canvas renderer.
+## Current features
+
+- 32×32 starter cat sprite and indexed color palette
+- Canvas renderer with transparency checkerboard and optional pixel grid
+- Click-to-paint editor with palette selection and eraser
+- JSON import and export
+- Native-resolution transparent PNG export
+- Matrix data inspector
+- Responsive dark editor interface
+
+## Tech stack
+
+- React + TypeScript
+- Vite
+- HTML Canvas
+- Lucide icons
+- Vercel
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+## Quality checks
+
+```bash
+npm run typecheck
+npm run build
+```
+
+## Deploy to Vercel
+
+Import `jonathanmribeiro/pixel-forge` into Vercel. The project is configured for Vite, with `npm run build` and `dist` as the output directory. No environment variables or backend services are required for the first milestone.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Roadmap](docs/roadmap.md)
+
+## Project principle
+
+**The matrix is the asset. The canvas is the preview.**
