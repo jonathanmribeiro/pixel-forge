@@ -10,6 +10,8 @@ The structured sprite document is the source of truth. Canvas is a renderer, not
 
 ```json
 {
+  "format": "pixelforge-sprite",
+  "formatVersion": 1,
   "name": "Orange cat",
   "width": 32,
   "height": 32,
@@ -25,11 +27,11 @@ The structured sprite document is the source of truth. Canvas is a renderer, not
 }
 ```
 
-Frames are ordered matrices that share the same dimensions and palette. JSON export serializes each row as a string for compact, human-readable editing. A transparent palette entry is represented by `null`.
+Frames are ordered numeric matrices that share the same dimensions and palette. The versioned JSON document is self-contained: it declares its format, version, dimensions, palette and every frame. Palette keys are numeric pixel codes; values are six-digit hex colors, while transparency is `null`. Numeric matrices support palette codes beyond single digits.
 
-## Matrix clipboard format
+## JSON clipboard protocol
 
-The editor accepts plain text with one matrix row per line. Compact digit rows (for palette codes 0–9) and comma- or space-separated integer codes are supported. The pasted matrix must match the sprite dimensions and every code must exist in the shared palette. Applying a matrix replaces only the active frame. The Copy frame action writes the active frame in compact row format to the system clipboard.
+The clipboard field accepts a complete JSON sprite document using `format: "pixelforge-sprite"` and `formatVersion: 1`. Required data includes `name`, `width`, `height`, `palette` and `frames`. Palette keys are numeric codes and values are six-digit hex colors or `null`. Each frame is a height-by-width matrix of integer palette codes. Copy JSON serializes the complete sprite; Import JSON validates and replaces the current document, including its palette and all frames. Legacy JSON exports with compact string rows remain importable.
 
 ## Rendering and animation
 
