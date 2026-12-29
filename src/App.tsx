@@ -5,7 +5,7 @@ import {
   Image as ImageIcon, Layers, Maximize2, MousePointer2, Palette,
   Pencil, Play, Plus, Pause, RotateCcw, Upload, ZoomIn, ZoomOut,
 } from 'lucide-react';
-import { drawSprite, matrixToRows, parseMatrixText, validateSprite, type PixelSprite } from './lib/pixel';
+import { drawSprite, matrixToRows, parseSpriteJson, validateSprite, type PixelSprite } from './lib/pixel';
 import { starterSprite } from './lib/sample';
 
 const CELL_SIZE = 16;
@@ -74,11 +74,11 @@ function App() {
   }
 
   async function copyMatrix() {
-    const text = matrixToRows(activeMatrix).join('\n');
+    const text = JSON.stringify({ format: 'pixelforge-sprite', formatVersion: 1, ...sprite }, null, 2);
     setMatrixText(text);
     try {
       await navigator.clipboard.writeText(text);
-      setNotice('Frame ' + (activeFrame + 1) + ' matrix copied to clipboard.');
+      setNotice('Complete sprite JSON copied to clipboard.');
     } catch {
       setNotice('Matrix loaded into the text field. Clipboard access was blocked by the browser.');
     }
@@ -86,25 +86,20 @@ function App() {
 
   function applyMatrix() {
     try {
-      const matrix = parseMatrixText(matrixText);
-      if (matrix.length !== sprite.height || matrix.some((row) => row.length !== sprite.width)) {
-        throw new Error('Matrix must be ' + sprite.height + ' rows × ' + sprite.width + ' columns.');
-      }
-      const invalidCode = matrix.flat().find((code) => !(String(code) in sprite.palette));
-      if (invalidCode !== undefined) throw new Error('Pixel code ' + invalidCode + ' is missing from this sprite palette.');
-      setSprite((current) => ({
-        ...current,
-        frames: current.frames.map((frame, index) => index === activeFrame ? matrix : frame),
-      }));
-      setNotice('Matrix applied to frame ' + (activeFrame + 1) + '.');
+      const imported = parseSpriteJson(matrixText);
+      setSprite(imported);
+      setActiveFrame(0);
+      setIsPlaying(false);
+      setSelectedColor(Number(Object.keys(imported.palette).find((key) => imported.palette[Number(key)] !== null) ?? 0));
+      setNotice('Imported sprite JSON with ' + imported.frames.length + ' frame(s) and its own palette.');
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : 'Could not apply this matrix.');
+      setNotice(error instanceof Error ? error.message : 'Could not import this sprite JSON.');
     }
   }
 
   function exportJson() {
     downloadBlob(
-      new Blob([JSON.stringify({ ...sprite, frames: sprite.frames.map(matrixToRows) }, null, 2)], {
+      new Blob([JSON.stringify({ format: 'pixelforge-sprite', formatVersion: 1, ...sprite }, null, 2)], {
         type: 'application/json',
       }),
       'pixelforge-sprite.json',
@@ -143,15 +138,7 @@ function App() {
     const file = event.target.files?.[0];
     if (!file) return;
     try {
-      const parsed = JSON.parse(await file.text());
-      const imported = validateSprite({
-        ...parsed,
-        frames: parsed.frames?.map((frame: string[] | number[][]) =>
-          typeof frame[0] === 'string'
-            ? (frame as string[]).map((row) => [...row].map(Number))
-            : frame,
-        ),
-      });
+      const imported = parseSpriteJson(await file.text());
       setSprite(imported);
       setActiveFrame(0);
       setIsPlaying(false);
@@ -315,14 +302,14 @@ function App() {
           </section>
           <section className="inspector-section matrix-transfer">
             <div className="inspector-title"><Braces size={15} /><span>Matrix clipboard</span></div>
-            <p className="helper-text matrix-transfer-help">Paste rows copied from chat. Use one row per line, with compact digits or comma-separated codes.</p>
+            <p className="helper-text matrix-transfer-help">Paste a complete PixelForge JSON document. It includes dimensions, palette and every frame.</p>
             <textarea className="matrix-input" aria-label="Pixel matrix text" placeholder={'00001100\n00112200\n...'} value={matrixText} onChange={(event) => setMatrixText(event.target.value)} spellCheck={false} />
             <div className="matrix-transfer-actions">
-              <button className="button button-outline" onClick={copyMatrix}>Copy frame</button>
-              <button className="button button-primary" onClick={applyMatrix}>Apply to frame</button>
+              <button className="button button-outline" onClick={copyMatrix}>Copy JSON</button>
+              <button className="button button-primary" onClick={applyMatrix}>Import JSON</button>
             </div>
           </section>
-          <div className="inspector-note"><span className="note-mark">i</span><span>Each frame is its own pixel matrix. Play previews the frames in sequence; the JSON export keeps the complete animation.</span></div>
+          <div className="inspector-note"><span className="note-mark">i</span><span>A sprite JSON contains its own palette and all frames. Importing it replaces the current document.</span></div>
         </aside>
       </section>
       <div className="bottom-bar"><span>PIXELFORGE <span className="bottom-muted">· BUILD 0.2.0</span></span><span>MADE FOR PIXEL-PERFECT WORLDS</span></div>
