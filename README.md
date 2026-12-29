@@ -6,11 +6,12 @@ PixelForge treats the pixel matrix as the source of truth. The image is a determ
 
 ## Current features
 
-- 32×32 starter cat sprite and indexed color palette
+- 32×32 starter cat sprite with closed-mouth and open-mouth frames
+- Two-frame timeline with frame selection and playback preview
 - Canvas renderer with transparency checkerboard and optional pixel grid
-- Click-to-paint editor with palette selection and eraser
-- JSON import and export
-- Native-resolution transparent PNG export
+- Click-to-paint editing on the selected frame
+- JSON import and export, preserving all frames
+- Native-resolution transparent PNG export of the selected frame
 - Matrix data inspector
 - Responsive dark editor interface
 
