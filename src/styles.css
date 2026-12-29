@@ -118,3 +118,43 @@ kbd{font:10px 'DM Mono',monospace;color:#777c88}
 .matrix-input:focus{border-color:#b8753c}
 .matrix-transfer-actions{display:flex;gap:7px;margin-top:9px}
 .matrix-transfer-actions .button{flex:1;padding:0 6px;font-size:9px}
+
+/* Light appearance */
+:root[data-theme="light"]{color:#252832;background:#f4f5f7;color-scheme:light}
+:root[data-theme="light"] body,:root[data-theme="light"] .app-shell{background:#f4f5f7;color:#252832}
+:root[data-theme="light"] .topbar,:root[data-theme="light"] .panel,:root[data-theme="light"] .editor-toolbar,:root[data-theme="light"] .timeline{background:#fff}
+:root[data-theme="light"] .topbar,:root[data-theme="light"] .left-panel,:root[data-theme="light"] .right-panel,:root[data-theme="light"] .editor-toolbar,:root[data-theme="light"] .timeline,:root[data-theme="light"] .editor-footer,:root[data-theme="light"] .bottom-bar{border-color:#e1e3e8}
+:root[data-theme="light"] .brand{color:#252832}
+:root[data-theme="light"] .version{border-color:#dfe2e8;color:#777d89}
+:root[data-theme="light"] .topbar-center,:root[data-theme="light"] .tool-button,:root[data-theme="light"] .setting-row,:root[data-theme="light"] .document-title,:root[data-theme="light"] .inspector-title,:root[data-theme="light"] .selected-color-card strong{color:#414653}
+:root[data-theme="light"] .panel-heading,:root[data-theme="light"] .section-title,:root[data-theme="light"] .field-label{color:#737987}
+:root[data-theme="light"] .panel-divider,:root[data-theme="light"] .inspector-section{border-color:#e7e8ec;background-color:transparent}
+:root[data-theme="light"] .tool-button:hover,:root[data-theme="light"] .icon-button:hover{background:#f0f1f4;color:#252832}
+:root[data-theme="light"] .tool-button.active{background:#fff0e2;color:#a95c1d}
+:root[data-theme="light"] .palette-item:hover,:root[data-theme="light"] .palette-item.selected{background:#f1f2f5;border-color:#dfe1e7}
+:root[data-theme="light"] .palette-code,:root[data-theme="light"] .setting-value,:root[data-theme="light"] .selected-color-card small{color:#555b68}
+:root[data-theme="light"] .toggle{background:#c9cdd5}
+:root[data-theme="light"] .toggle span{background:#fff}
+:root[data-theme="light"] .toggle.on{background:#bd7437}
+:root[data-theme="light"] .dimension-pill,:root[data-theme="light"] .text-input,:root[data-theme="light"] .read-only-field,:root[data-theme="light"] .selected-color-card,:root[data-theme="light"] .button-outline,:root[data-theme="light"] .frame-item,:root[data-theme="light"] .inspector-note{background:#f5f6f8;border-color:#dfe2e8;color:#343946}
+:root[data-theme="light"] .text-input,:root[data-theme="light"] .read-only-field{color:#252832}
+:root[data-theme="light"] .canvas-stage{background-color:#f0f1f4;background-image:radial-gradient(#d5d8df 1px,transparent 1px)}
+:root[data-theme="light"] .canvas-wrap{border-color:#c8ccd5;box-shadow:0 18px 55px #25304720;background-color:#e5e7ec;background-image:linear-gradient(45deg,#d2d5dc 25%,transparent 25%),linear-gradient(-45deg,#d2d5dc 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#d2d5dc 75%),linear-gradient(-45deg,transparent 75%,#d2d5dc 75%)}
+:root[data-theme="light"] .matrix-panel{background:#fffffff2;border-color:#d7dae1;box-shadow:0 12px 40px #25304720}
+:root[data-theme="light"] .matrix-heading{color:#555b68}
+:root[data-theme="light"] .matrix-panel pre{color:#94551e}
+:root[data-theme="light"] .matrix-panel i{color:#9298a4}
+:root[data-theme="light"] .frame-item{color:#555b68}
+:root[data-theme="light"] .frame-item.selected{background:#fff0e2;border-color:#d99b66;color:#995018}
+:root[data-theme="light"] .frame-item.selected .frame-number{color:#995018}
+:root[data-theme="light"] .play-button{background:#fff0e2;color:#995018;border-color:#d99b66}
+:root[data-theme="light"] .play-button:hover,:root[data-theme="light"] .play-button.playing{background:#ffe5cb}
+:root[data-theme="light"] .editor-footer,:root[data-theme="light"] .bottom-bar{color:#737987}
+:root[data-theme="light"] .helper-text,:root[data-theme="light"] .inspector-note{color:#626978}
+:root[data-theme="light"] .matrix-input{background:#fff;color:#79501f;border-color:#dfe2e8}
+:root[data-theme="light"] .note-mark{color:#995018;border-color:#c98a53}
+:root[data-theme="light"] .bottom-muted{color:#9298a4}
+:root[data-theme="light"] .button-quiet{color:#555b68}
+:root[data-theme="light"] .button-primary{color:#20170f}
+:root[data-theme="light"] .theme-select{margin-bottom:13px;color:#252832}
+:root[data-theme="light"] .theme-select option{background:#fff;color:#252832}
