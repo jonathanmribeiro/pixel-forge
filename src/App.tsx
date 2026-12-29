@@ -5,7 +5,7 @@ import {
   Image as ImageIcon, Layers, Maximize2, MousePointer2, Palette,
   Pencil, Play, Plus, Pause, RotateCcw, Upload, ZoomIn, ZoomOut,
 } from 'lucide-react';
-import { drawSprite, matrixToRows, parseSpriteJson, validateSprite, type PixelSprite } from './lib/pixel';
+import { drawSprite, matrixToRows, parseSpriteJson, type PixelSprite } from './lib/pixel';
 import { starterSprite } from './lib/sample';
 
 const CELL_SIZE = 16;
