@@ -114,7 +114,7 @@ kbd{font:10px 'DM Mono',monospace;color:#777c88}
 @media(max-width:650px){.topbar{padding:0 12px;height:58px}.version{display:none}.topbar-actions{gap:4px}.button{padding:0 8px;font-size:10px}.button-quiet{font-size:0;gap:0}.button-quiet svg{width:16px;height:16px}.workspace{grid-template-columns:1fr}.left-panel{display:none}.canvas-stage{min-height:calc(100vh - 220px);padding:18px}.editor-toolbar{padding:0 12px}.editor-footer{padding:0 10px;font-size:8px}.timeline{padding:9px 10px}.frame-item{min-width:0;padding:0 8px}.frame-label{font-size:9px}.bottom-bar{padding:0 12px;font-size:8px}.bottom-bar span:last-child{display:none}.matrix-panel{left:10px;right:10px;width:auto;max-height:45%;bottom:auto}}
 
 .matrix-transfer-help{margin:0 0 9px}
-.matrix-input{display:block;width:100%;min-height:150px;resize:vertical;border:1px solid #393d47;border-radius:5px;background:#111318;color:#e5b47c;padding:9px;font:9px/1.55 'DM Mono',monospace;white-space:pre;tab-size:2;outline:none}
+ .matrix-input{display:block;width:100%;min-height:230px;resize:vertical;border:1px solid #393d47;border-radius:5px;background:#111318;color:#e5b47c;padding:9px;font:9px/1.55 'DM Mono',monospace;white-space:pre;tab-size:2;outline:none}
 .matrix-input:focus{border-color:#b8753c}
 .matrix-transfer-actions{display:flex;gap:7px;margin-top:9px}
 .matrix-transfer-actions .button{flex:1;padding:0 6px;font-size:9px}
