@@ -27,6 +27,10 @@ The structured sprite document is the source of truth. Canvas is a renderer, not
 
 Frames are ordered matrices that share the same dimensions and palette. JSON export serializes each row as a string for compact, human-readable editing. A transparent palette entry is represented by `null`.
 
+## Matrix clipboard format
+
+The editor accepts plain text with one matrix row per line. Compact digit rows (for palette codes 0–9) and comma- or space-separated integer codes are supported. The pasted matrix must match the sprite dimensions and every code must exist in the shared palette. Applying a matrix replaces only the active frame. The Copy frame action writes the active frame in compact row format to the system clipboard.
+
 ## Rendering and animation
 
 - The timeline selects the matrix currently displayed on the canvas.
