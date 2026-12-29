@@ -40,7 +40,13 @@ export function parseSpriteJson(text: string): PixelSprite {
   }
   if (!parsed || typeof parsed !== 'object') throw new Error('The JSON document must be an object.');
 
-  const candidate = parsed as { frames?: unknown[]; [key: string]: unknown };
+  const candidate = parsed as { frames?: unknown[]; format?: unknown; formatVersion?: unknown; [key: string]: unknown };
+  if (candidate.format !== undefined && candidate.format !== 'pixelforge-sprite') {
+    throw new Error('Unsupported sprite format.');
+  }
+  if (candidate.formatVersion !== undefined && candidate.formatVersion !== 1) {
+    throw new Error('Unsupported PixelForge format version.');
+  }
   const frames = Array.isArray(candidate.frames)
     ? candidate.frames.map((frame) => {
         if (!Array.isArray(frame) || frame.length === 0 || typeof frame[0] !== 'string') return frame;
