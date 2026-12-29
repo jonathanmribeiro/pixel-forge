@@ -1,6 +1,6 @@
 import { rowsToMatrix, type PixelSprite } from './pixel';
 
-const rows = [
+const closedMouthRows = [
   "00000000000000000000000000000000",
   "00000000000000000000000000000000",
   "00000000001000000000001000000000",
@@ -35,6 +35,16 @@ const rows = [
   "00000000000000000000000000000000"
 ];
 
+const openMouthRows = [
+  ...closedMouthRows.slice(0, 22),
+  "00001122111444111144441112211000",
+  "00001122224441666614444222111000",
+  "00001112111441666614441111110000",
+  "00001111222244133144422221111000",
+  "00000011122222111112222211100000",
+  ...closedMouthRows.slice(27)
+];
+
 export const starterSprite: PixelSprite = {
   name: 'Orange cat',
   width: 32,
@@ -48,5 +58,5 @@ export const starterSprite: PixelSprite = {
     5: '#75d65b',
     6: '#6b3825',
   },
-  frames: [rowsToMatrix(rows)],
+  frames: [rowsToMatrix(closedMouthRows), rowsToMatrix(openMouthRows)],
 };
