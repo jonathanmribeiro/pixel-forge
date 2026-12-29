@@ -11,13 +11,21 @@
 - [x] Native-resolution PNG export
 - [x] Responsive editor layout
 
+## Milestone 0.2 — Frame-based sprites
+
+- [x] Two 32×32 cat frames: mouth closed and mouth open
+- [x] Frame selection timeline
+- [x] Edit the selected frame independently
+- [x] Sequential animation preview
+- [x] Export the selected frame as PNG
+- [x] Preserve all frames in JSON export
+
 ## Next
 
 - [ ] Undo and redo history
 - [ ] Editable palette colors
 - [ ] Brush, fill and selection tools
 - [ ] Canvas resizing and configurable dimensions
-- [ ] Multi-frame timeline and playback
 - [ ] Spritesheet export
 - [ ] Persistent local projects
 - [ ] Matrix generation prompts and structural validation
