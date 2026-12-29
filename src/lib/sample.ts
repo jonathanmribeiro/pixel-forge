@@ -57,6 +57,8 @@ export const starterSprite: PixelSprite = {
     4: '#fff3df',
     5: '#75d65b',
     6: '#6b3825',
+    7: '#39d9ed',
+    8: '#e5b47c',
   },
   frames: [rowsToMatrix(closedMouthRows), rowsToMatrix(openMouthRows)],
 };
