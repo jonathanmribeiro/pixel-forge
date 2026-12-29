@@ -7,12 +7,17 @@ import {
 } from 'lucide-react';
 import { drawSprite, matrixToRows, parseSpriteJson, type PixelSprite } from './lib/pixel';
 import { starterSprite } from './lib/sample';
+import { resolveTheme, type ThemePreference } from './lib/theme';
 
 const CELL_SIZE = 16;
 const FRAME_LABELS = ['Mouth closed', 'Mouth open'];
 
 function App() {
   const [sprite, setSprite] = useState<PixelSprite>(starterSprite);
+  const [themePreference, setThemePreference] = useState<ThemePreference>(() => {
+    const stored = window.localStorage.getItem('pixelforge-theme');
+    return stored === 'light' || stored === 'dark' ? stored : 'system';
+  });
   const [selectedColor, setSelectedColor] = useState(2);
   const [showGrid, setShowGrid] = useState(true);
   const [zoom, setZoom] = useState(1);
@@ -21,6 +26,17 @@ function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [notice, setNotice] = useState('Two frames ready. Select a frame or play the animation.');
   const [matrixText, setMatrixText] = useState('');
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = () => {
+      document.documentElement.dataset.theme = resolveTheme(themePreference, mediaQuery.matches);
+    };
+    applyTheme();
+    mediaQuery.addEventListener('change', applyTheme);
+    window.localStorage.setItem('pixelforge-theme', themePreference);
+    return () => mediaQuery.removeEventListener('change', applyTheme);
+  }, [themePreference]);
+
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const activeMatrix = sprite.frames[activeFrame] ?? sprite.frames[0];
@@ -201,6 +217,12 @@ function App() {
           </div>
           <div className="panel-divider" />
           <div className="section-title"><span>CANVAS</span></div>
+          <label className="field-label theme-field-label" htmlFor="theme-preference">Appearance</label>
+          <select id="theme-preference" className="text-input theme-select" value={themePreference} onChange={(event) => setThemePreference(event.target.value as ThemePreference)}>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
           <div className="setting-row"><span>Show pixel grid</span><button className={`toggle ${showGrid ? 'on' : ''}`} onClick={() => setShowGrid(!showGrid)} aria-label="Toggle pixel grid"><span /></button></div>
           <div className="setting-row"><span>Canvas size</span><span className="setting-value">{sprite.width} × {sprite.height}</span></div>
           <div className="setting-row"><span>Zoom level</span><span className="setting-value">{Math.round(zoom * 100)}%</span></div>
