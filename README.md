@@ -19,6 +19,7 @@ PixelForge treats the pixel matrix as the source of truth. The image is a determ
 - React + TypeScript
 - Vite
 - HTML Canvas
+- Vitest
 - Lucide icons
 - Vercel
 
@@ -33,12 +34,13 @@ npm run dev
 
 ```bash
 npm run typecheck
+npm run test
 npm run build
 ```
 
 ## Deploy to Vercel
 
-Import `jonathanmribeiro/pixel-forge` into Vercel. The project is configured for Vite, with `npm run build` and `dist` as the output directory. No environment variables or backend services are required for the first milestone.
+The Vercel project is linked to `jonathanmribeiro/pixel-forge` and deploys from `main`. It uses `npm run build` and `dist` as the output directory. No environment variables or backend services are required for the first milestone.
 
 ## Documentation
 
