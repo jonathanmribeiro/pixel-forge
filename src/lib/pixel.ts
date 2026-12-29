@@ -31,6 +31,25 @@ export function parseMatrixText(text: string): number[][] {
   });
 }
 
+export function parseSpriteJson(text: string): PixelSprite {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new Error('Invalid JSON. Paste a complete PixelForge sprite document.');
+  }
+  if (!parsed || typeof parsed !== 'object') throw new Error('The JSON document must be an object.');
+
+  const candidate = parsed as { frames?: unknown[]; [key: string]: unknown };
+  const frames = Array.isArray(candidate.frames)
+    ? candidate.frames.map((frame) => {
+        if (!Array.isArray(frame) || frame.length === 0 || typeof frame[0] !== 'string') return frame;
+        return (frame as string[]).map((row) => [...row].map((pixel) => /^\\d$/.test(pixel) ? Number(pixel) : Number.NaN));
+      })
+    : candidate.frames;
+  return validateSprite({ ...candidate, frames });
+}
+
 export function validateSprite(value: unknown): PixelSprite {
   if (!value || typeof value !== 'object') {
     throw new Error('The file must contain a JSON object.');
@@ -50,8 +69,13 @@ export function validateSprite(value: unknown): PixelSprite {
     throw new Error('Sprite dimensions must be whole numbers between 1 and 128.');
   }
 
-  if (!candidate.palette || typeof candidate.palette !== 'object') {
+  if (!candidate.palette || typeof candidate.palette !== 'object' || Array.isArray(candidate.palette)) {
     throw new Error('The sprite needs a palette object.');
+  }
+  for (const [code, color] of Object.entries(candidate.palette)) {
+    if (!/^\\d+$/.test(code) || (color !== null && (typeof color !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(color)))) {
+      throw new Error('Palette entries must use numeric codes and six-digit hex colors or null.');
+    }
   }
 
   if (!Array.isArray(candidate.frames) || candidate.frames.length === 0) {
