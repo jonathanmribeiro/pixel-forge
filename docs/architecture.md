@@ -33,6 +33,10 @@ Frames are ordered numeric matrices that share the same dimensions and palette. 
 
 The clipboard field accepts a complete JSON sprite document using `format: "pixelforge-sprite"` and `formatVersion: 1`. Required data includes `name`, `width`, `height`, `palette` and `frames`. Palette keys are numeric codes and values are six-digit hex colors or `null`. Each frame is a height-by-width matrix of integer palette codes. Copy JSON serializes the complete sprite; Import JSON validates and replaces the current document, including its palette and all frames. Legacy JSON exports with compact string rows remain importable.
 
+## Appearance and theme preference
+
+The editor supports three appearance preferences: `system`, `light`, and `dark`. The default is `system`, which resolves to the operating system's `prefers-color-scheme` setting. An explicit light or dark choice overrides the system setting. The preference is stored in browser local storage under `pixelforge-theme`. While system mode is active, changes to the operating system color scheme are applied live through the `matchMedia` change event.
+
 ## Rendering and animation
 
 - The timeline selects the matrix currently displayed on the canvas.
