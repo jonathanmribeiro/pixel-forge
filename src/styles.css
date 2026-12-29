@@ -158,3 +158,13 @@ kbd{font:10px 'DM Mono',monospace;color:#777c88}
 :root[data-theme="light"] .button-primary{color:#20170f}
 :root[data-theme="light"] .theme-select{margin-bottom:13px;color:#252832}
 :root[data-theme="light"] .theme-select option{background:#fff;color:#252832}
+
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+.bottom-brand{display:flex;align-items:center;gap:18px}
+.theme-control{display:flex;align-items:center;gap:7px;font:9px 'DM Mono',monospace;letter-spacing:.3px;color:#9296a2}
+.theme-select{height:25px;min-width:82px;padding:0 6px;border:1px solid #393d47;border-radius:4px;background:#20232b;color:#e5e6ea;font:9px 'DM Mono',monospace;outline:none}
+.theme-select:focus{border-color:#b8753c}
+:root[data-theme="light"] .theme-select{background:#fff;border-color:#dfe2e8;color:#252832}
+:root[data-theme="light"] .panel-divider{background:#e7e8ec}
+@media(max-width:650px){.bottom-brand{gap:10px}.theme-control{gap:5px}.theme-select{min-width:76px}}
