@@ -15,7 +15,7 @@ PixelForge treats the pixel matrix as the source of truth. The image is a determ
 - JSON import and export, preserving all frames
 - Native-resolution transparent PNG export of the selected frame
 - Matrix data inspector with copy-to-clipboard and paste/apply workflow for plain-text pixel rows
-- Responsive dark editor interface
+- Responsive editor interface with system-aware light/dark themes and a persistent appearance preference
 
 ## Tech stack
 
