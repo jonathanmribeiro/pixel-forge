@@ -1,4 +1,5 @@
-import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ChangeEvent, MouseEvent } from 'react';
 import {
   Braces, Check, ChevronDown, Download, FileImage, FileJson, Grid2X2,
   Image as ImageIcon, Layers, Maximize2, MousePointer2, Palette,
@@ -31,7 +32,7 @@ function App() {
     drawSprite(context, activeMatrix, sprite.palette, CELL_SIZE, showGrid);
   }, [activeMatrix, sprite.palette, showGrid]);
 
-  function paintPixel(event: React.MouseEvent<HTMLCanvasElement>) {
+  function paintPixel(event: MouseEvent<HTMLCanvasElement>) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const bounds = canvas.getBoundingClientRect();
@@ -52,7 +53,7 @@ function App() {
     anchor.href = url;
     anchor.download = filename;
     anchor.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function exportJson() {
@@ -66,8 +67,7 @@ function App() {
   }
 
   function exportPng() {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvasRef.current) return;
     const output = document.createElement('canvas');
     output.width = sprite.width;
     output.height = sprite.height;
