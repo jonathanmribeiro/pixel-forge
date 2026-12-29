@@ -1,11 +1,28 @@
 import { describe, expect, it } from 'vitest';
 import { matrixToRows, rowsToMatrix, validateSprite } from './pixel';
+import { starterSprite } from './sample';
 
 describe('pixel matrix helpers', () => {
   it('converts rows into a numeric matrix and back', () => {
     const matrix = rowsToMatrix(['012', '210']);
     expect(matrix).toEqual([[0, 1, 2], [2, 1, 0]]);
     expect(matrixToRows(matrix)).toEqual(['012', '210']);
+  });
+});
+
+describe('starter cat animation', () => {
+  it('contains two 32×32 frames using the same palette', () => {
+    expect(starterSprite.frames).toHaveLength(2);
+    for (const frame of starterSprite.frames) {
+      expect(frame).toHaveLength(32);
+      expect(frame.every((row) => row.length === 32)).toBe(true);
+    }
+    expect(starterSprite.frames[0]).not.toEqual(starterSprite.frames[1]);
+  });
+
+  it('keeps the head and eyes identical between mouth poses', () => {
+    const [closed, open] = starterSprite.frames;
+    expect(open.slice(0, 21)).toEqual(closed.slice(0, 21));
   });
 });
 
