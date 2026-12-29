@@ -50,7 +50,7 @@ export function parseSpriteJson(text: string): PixelSprite {
   const frames = Array.isArray(candidate.frames)
     ? candidate.frames.map((frame) => {
         if (!Array.isArray(frame) || frame.length === 0 || typeof frame[0] !== 'string') return frame;
-        return (frame as string[]).map((row) => [...row].map((pixel) => /^\\d$/.test(pixel) ? Number(pixel) : Number.NaN));
+        return (frame as string[]).map((row) => [...row].map((pixel) => /^\d$/.test(pixel) ? Number(pixel) : Number.NaN));
       })
     : candidate.frames;
   return validateSprite({ ...candidate, frames });
@@ -79,7 +79,7 @@ export function validateSprite(value: unknown): PixelSprite {
     throw new Error('The sprite needs a palette object.');
   }
   for (const [code, color] of Object.entries(candidate.palette)) {
-    if (!/^\\d+$/.test(code) || (color !== null && (typeof color !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(color)))) {
+    if (!/^\d+$/.test(code) || (color !== null && (typeof color !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(color)))) {
       throw new Error('Palette entries must use numeric codes and six-digit hex colors or null.');
     }
   }
