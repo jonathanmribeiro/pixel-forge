@@ -3,12 +3,13 @@ import type { ChangeEvent, MouseEvent } from 'react';
 import {
   Braces, Check, ChevronDown, Download, FileImage, FileJson, Grid2X2,
   Image as ImageIcon, Layers, Maximize2, MousePointer2, Palette,
-  Pencil, Plus, RotateCcw, Upload, ZoomIn, ZoomOut,
+  Pencil, Play, Plus, Pause, RotateCcw, Upload, ZoomIn, ZoomOut,
 } from 'lucide-react';
 import { drawSprite, matrixToRows, validateSprite, type PixelSprite } from './lib/pixel';
 import { starterSprite } from './lib/sample';
 
 const CELL_SIZE = 16;
+const FRAME_LABELS = ['Mouth closed', 'Mouth open'];
 
 function App() {
   const [sprite, setSprite] = useState<PixelSprite>(starterSprite);
@@ -16,10 +17,12 @@ function App() {
   const [showGrid, setShowGrid] = useState(true);
   const [zoom, setZoom] = useState(1);
   const [showMatrix, setShowMatrix] = useState(false);
-  const [notice, setNotice] = useState('All changes are local to this browser.');
+  const [activeFrame, setActiveFrame] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [notice, setNotice] = useState('Two frames ready. Select a frame or play the animation.');
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const activeMatrix = sprite.frames[0];
+  const activeMatrix = sprite.frames[activeFrame] ?? sprite.frames[0];
   const pixelCount = useMemo(
     () => activeMatrix.flat().filter((pixel) => pixel !== 0).length,
     [activeMatrix],
@@ -32,6 +35,19 @@ function App() {
     drawSprite(context, activeMatrix, sprite.palette, CELL_SIZE, showGrid);
   }, [activeMatrix, sprite.palette, showGrid]);
 
+  useEffect(() => {
+    if (!isPlaying || sprite.frames.length < 2) return;
+    const interval = window.setInterval(() => {
+      setActiveFrame((current) => (current + 1) % sprite.frames.length);
+    }, 420);
+    return () => window.clearInterval(interval);
+  }, [isPlaying, sprite.frames.length]);
+
+  function selectFrame(index: number) {
+    setIsPlaying(false);
+    setActiveFrame(index);
+  }
+
   function paintPixel(event: MouseEvent<HTMLCanvasElement>) {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -41,9 +57,9 @@ function App() {
     if (x < 0 || y < 0 || x >= sprite.width || y >= sprite.height) return;
 
     setSprite((current) => {
-      const nextFrame = current.frames[0].map((row) => [...row]);
-      nextFrame[y][x] = selectedColor;
-      return { ...current, frames: [nextFrame, ...current.frames.slice(1)] };
+      const nextFrames = current.frames.map((frame) => frame.map((row) => [...row]));
+      nextFrames[activeFrame][y][x] = selectedColor;
+      return { ...current, frames: nextFrames };
     });
   }
 
@@ -67,7 +83,6 @@ function App() {
   }
 
   function exportPng() {
-    if (!canvasRef.current) return;
     const output = document.createElement('canvas');
     output.width = sprite.width;
     output.height = sprite.height;
@@ -88,8 +103,8 @@ function App() {
     context.putImageData(image, 0, 0);
     output.toBlob((blob) => {
       if (blob) {
-        downloadBlob(blob, 'pixelforge-sprite.png');
-        setNotice('PNG exported at native resolution.');
+        downloadBlob(blob, `pixelforge-frame-${activeFrame + 1}.png`);
+        setNotice(`Frame ${activeFrame + 1} exported at native resolution.`);
       }
     });
   }
@@ -108,6 +123,8 @@ function App() {
         ),
       });
       setSprite(imported);
+      setActiveFrame(0);
+      setIsPlaying(false);
       setSelectedColor(Number(Object.keys(imported.palette).find((key) => imported.palette[Number(key)] !== null) ?? 1));
       setNotice(`Imported ${imported.name} successfully.`);
     } catch (error) {
@@ -119,8 +136,10 @@ function App() {
 
   function resetSprite() {
     setSprite(starterSprite);
+    setActiveFrame(0);
+    setIsPlaying(false);
     setSelectedColor(2);
-    setNotice('Starter sprite restored.');
+    setNotice('Two-frame cat example restored.');
   }
 
   const rows = matrixToRows(activeMatrix);
@@ -198,15 +217,43 @@ function App() {
                 style={{ width: '100%', aspectRatio: `${sprite.width} / ${sprite.height}` }}
                 onClick={paintPixel}
                 onContextMenu={(event) => { event.preventDefault(); setSelectedColor(0); }}
-                aria-label="Pixel art canvas. Click a pixel to paint with the selected color."
+                aria-label={`Pixel art canvas, frame ${activeFrame + 1}. Click a pixel to paint with the selected color.`}
               />
             </div>
-            {showMatrix && <div className="matrix-panel"><div className="matrix-heading"><Braces size={14} /> FRAME 01 · MATRIX DATA</div><pre>{rows.map((row, index) => <span key={index}><i>{String(index).padStart(2, '0')}</i>{row}{'\n'}</span>)}</pre></div>}
+            {showMatrix && <div className="matrix-panel"><div className="matrix-heading"><Braces size={14} /> FRAME {String(activeFrame + 1).padStart(2, '0')} · MATRIX DATA</div><pre>{rows.map((row, index) => <span key={index}><i>{String(index).padStart(2, '0')}</i>{row}{'\n'}</span>)}</pre></div>}
+          </div>
+
+          <div className="timeline">
+            <div className="timeline-heading"><span><Layers size={14} /> FRAMES</span><span className="timeline-count">{sprite.frames.length} frames</span></div>
+            <div className="timeline-controls">
+              <div className="frame-list">
+                {sprite.frames.map((_, index) => (
+                  <button
+                    key={index}
+                    className={`frame-item ${activeFrame === index ? 'selected' : ''}`}
+                    onClick={() => selectFrame(index)}
+                    aria-pressed={activeFrame === index}
+                  >
+                    <span className="frame-number">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="frame-label">{FRAME_LABELS[index] ?? `Frame ${index + 1}`}</span>
+                  </button>
+                ))}
+              </div>
+              <button
+                className={`play-button ${isPlaying ? 'playing' : ''}`}
+                onClick={() => setIsPlaying((playing) => !playing)}
+                disabled={sprite.frames.length < 2}
+                title={isPlaying ? 'Pause animation' : 'Play animation'}
+              >
+                {isPlaying ? <Pause size={14} /> : <Play size={14} />}
+                {isPlaying ? 'Pause' : 'Play'}
+              </button>
+            </div>
           </div>
 
           <footer className="editor-footer">
             <div className="footer-group"><span className="footer-indicator" /> <span>{notice}</span></div>
-            <div className="footer-group"><span>{pixelCount.toLocaleString()} colored pixels</span><span className="footer-separator">·</span><span>{Object.keys(sprite.palette).length} palette entries</span></div>
+            <div className="footer-group"><span>Frame {activeFrame + 1} / {sprite.frames.length}</span><span className="footer-separator">·</span><span>{pixelCount.toLocaleString()} colored pixels</span></div>
           </footer>
         </section>
 
@@ -227,19 +274,19 @@ function App() {
               <span className={`large-swatch ${sprite.palette[selectedColor] === null ? 'transparent-swatch' : ''}`} style={sprite.palette[selectedColor] ? { backgroundColor: sprite.palette[selectedColor] ?? undefined } : undefined} />
               <div><strong>Color #{selectedColor}</strong><small>{sprite.palette[selectedColor] ?? 'Transparent / erase'}</small></div>
             </div>
-            <p className="helper-text">Choose a palette color, then click any pixel on the canvas to paint it.</p>
+            <p className="helper-text">Choose a palette color, then click any pixel on the canvas to paint the selected frame.</p>
           </section>
           <section className="inspector-section">
             <div className="inspector-title"><FileImage size={15} /><span>Export settings</span></div>
             <div className="setting-row"><span>Format</span><span className="setting-value">PNG</span></div>
             <div className="setting-row"><span>Scale</span><span className="setting-value">1× native</span></div>
-            <div className="setting-row"><span>Background</span><span className="setting-value">Transparent</span></div>
-            <button className="button button-outline full-button" onClick={exportPng}><Download size={15} /> Download sprite</button>
+            <div className="setting-row"><span>Exporting</span><span className="setting-value">Frame {activeFrame + 1}</span></div>
+            <button className="button button-outline full-button" onClick={exportPng}><Download size={15} /> Download frame PNG</button>
           </section>
-          <div className="inspector-note"><span className="note-mark">i</span><span>Your sprite is represented by structured pixel data. The canvas is only its visual renderer.</span></div>
+          <div className="inspector-note"><span className="note-mark">i</span><span>Each frame is its own pixel matrix. Play previews the frames in sequence; the JSON export keeps the complete animation.</span></div>
         </aside>
       </section>
-      <div className="bottom-bar"><span>PIXELFORGE <span className="bottom-muted">· BUILD 0.1.0</span></span><span>MADE FOR PIXEL-PERFECT WORLDS</span></div>
+      <div className="bottom-bar"><span>PIXELFORGE <span className="bottom-muted">· BUILD 0.2.0</span></span><span>MADE FOR PIXEL-PERFECT WORLDS</span></div>
     </main>
   );
 }
