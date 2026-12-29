@@ -10,9 +10,9 @@ PixelForge treats the pixel matrix as the source of truth. The image is a determ
 - Two-frame timeline with frame selection and playback preview
 - Canvas renderer with transparency checkerboard and optional pixel grid
 - Click-to-paint editing on the selected frame
+- Versioned, self-contained PixelForge JSON protocol with dimensions, palette and all frames
+- JSON clipboard workflow: copy a complete sprite document or paste/import one with its own palette
 - JSON import and export, preserving all frames
-- Plain-text matrix paste (compact digit rows or comma/space-separated codes) into the active frame
-- Copy the active frame matrix directly to the clipboard
 - Native-resolution transparent PNG export of the selected frame
 - Matrix data inspector with copy-to-clipboard and paste/apply workflow for plain-text pixel rows
 - Responsive dark editor interface
