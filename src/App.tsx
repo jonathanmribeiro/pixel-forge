@@ -217,12 +217,6 @@ function App() {
           </div>
           <div className="panel-divider" />
           <div className="section-title"><span>CANVAS</span></div>
-          <label className="field-label theme-field-label" htmlFor="theme-preference">Appearance</label>
-          <select id="theme-preference" className="text-input theme-select" value={themePreference} onChange={(event) => setThemePreference(event.target.value as ThemePreference)}>
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
           <div className="setting-row"><span>Show pixel grid</span><button className={`toggle ${showGrid ? 'on' : ''}`} onClick={() => setShowGrid(!showGrid)} aria-label="Toggle pixel grid"><span /></button></div>
           <div className="setting-row"><span>Canvas size</span><span className="setting-value">{sprite.width} × {sprite.height}</span></div>
           <div className="setting-row"><span>Zoom level</span><span className="setting-value">{Math.round(zoom * 100)}%</span></div>
@@ -334,7 +328,7 @@ function App() {
           <div className="inspector-note"><span className="note-mark">i</span><span>A sprite JSON contains its own palette and all frames. Importing it replaces the current document.</span></div>
         </aside>
       </section>
-      <div className="bottom-bar"><span>PIXELFORGE <span className="bottom-muted">· BUILD 0.2.0</span></span><span>MADE FOR PIXEL-PERFECT WORLDS</span></div>
+      <div className="bottom-bar"><div className="bottom-brand"><span>PIXELFORGE <span className="bottom-muted">· BUILD 0.2.0</span></span><label className="theme-control" htmlFor="theme-preference"><span>Theme</span><select id="theme-preference" className="theme-select" value={themePreference} onChange={(event) => setThemePreference(event.target.value as ThemePreference)}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div><span>MADE FOR PIXEL-PERFECT WORLDS</span></div>
     </main>
   );
 }
